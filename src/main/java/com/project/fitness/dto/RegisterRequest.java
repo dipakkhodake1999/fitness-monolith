@@ -1,5 +1,9 @@
 package com.project.fitness.dto;
 
+import com.model.UserRole;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,9 +13,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class RegisterRequest {
 
+	@NotBlank(message = "Email is required")
+	@Email(message = "Invalid email")
 	private String email;
+
 	private String password;
 	private String firstName;
-    private String lastName;
+	private String lastName;
+	private UserRole role;
 
 }
